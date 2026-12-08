@@ -14,19 +14,14 @@ Reset::
 	jr Init
 
 _Start::
-	cp BOOTUP_A_CGB
-	jr z, .cgb
-	xor a ; FALSE
-	jr .load
-
-.cgb
 	ld a, TRUE
-
-.load
 	ldh [hCGB], a
 
 Init::
 	di
+
+	ld a, 1
+	ldh [rSVBK], a
 
 	xor a
 	ldh [rIF], a
@@ -69,6 +64,9 @@ Init::
 
 	ld sp, wStackTop
 
+	ld a, BANK(ClearExtraWRAM)
+	rst Bankswitch
+	call ClearExtraWRAM
 	call ClearVRAM
 
 ; Clear HRAM
@@ -145,12 +143,43 @@ Init::
 
 	call DelayFrame
 
-	predef InitSGBBorder
-
 	call InitSound
 	xor a
 	ld [wMapMusic], a
 	jp GameInit
+
+
+PUSHS
+SECTION "WRAM Initialization", ROMX
+
+ClearExtraWRAM::
+	ld a, 2
+
+.loop
+	ldh [rSVBK], a
+	ld d, a
+
+	ld hl, $d000
+	ld bc, $1000
+
+.clear
+	ld [hl], 0
+	inc hl
+	dec bc
+	ld a, b
+	or c
+	jr nz, .clear
+
+	ld a, d
+	inc a
+	cp 8
+	jr nz, .loop
+
+	ld a, 1
+	ldh [rSVBK], a
+	ret
+
+POPS
 
 ClearVRAM::
 	ld hl, STARTOF(VRAM)
