@@ -211,22 +211,7 @@ VBlank_Cutscene::
 	ret
 
 UpdatePals::
-; update pals for either dmg or cgb
-
-	ldh a, [hCGB]
-	and a
-	jp nz, UpdateCGBPals
-
-	; update gb pals
-	ld a, [wBGP]
-	ldh [rBGP], a
-	ld a, [wOBP0]
-	ldh [rOBP0], a
-	ld a, [wOBP1]
-	ldh [rOBP1], a
-
-	and a
-	ret
+	jp UpdateCGBPals
 
 VBlank_Serial::
 ; bg map

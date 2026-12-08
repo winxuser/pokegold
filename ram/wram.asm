@@ -1145,7 +1145,7 @@ wCurHPPal:: db
 
 	ds 7
 
-wSGBPals:: ds 48
+wPartyHPBarIndex:: db
 
 wAttrmap::
 ; 20x18 grid of bg tile attributes for 8x8 tiles

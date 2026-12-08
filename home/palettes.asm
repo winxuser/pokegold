@@ -1,15 +1,6 @@
 ; Functions dealing with palettes.
 
 UpdatePalsIfCGB::
-; update bgp data from wBGPals2
-; update obp data from wOBPals2
-; return carry if successful
-
-; check cgb
-	ldh a, [hCGB]
-	and a
-	ret z
-
 UpdateCGBPals::
 ; return carry if successful
 ; any pals to update?
@@ -62,11 +53,6 @@ DmgToCgbBGPals::
 	ldh [rBGP], a
 	push af
 
-; Don't need to be here if DMG
-	ldh a, [hCGB]
-	and a
-	jr z, .end
-
 	push hl
 	push de
 	push bc
@@ -87,7 +73,7 @@ DmgToCgbBGPals::
 	pop bc
 	pop de
 	pop hl
-.end
+
 	pop af
 	ret
 
@@ -101,10 +87,6 @@ DmgToCgbObjPals::
 	ldh [rOBP0], a
 	ld a, d
 	ldh [rOBP1], a
-
-	ldh a, [hCGB]
-	and a
-	ret z
 
 	push hl
 	push de
@@ -132,11 +114,6 @@ DmgToCgbObjPal0::
 	ldh [rOBP0], a
 	push af
 
-; Don't need to be here if not CGB
-	ldh a, [hCGB]
-	and a
-	jr z, .dmg
-
 	push hl
 	push de
 	push bc
@@ -154,17 +131,12 @@ DmgToCgbObjPal0::
 	pop de
 	pop hl
 
-.dmg
 	pop af
 	ret
 
 DmgToCgbObjPal1::
 	ldh [rOBP1], a
 	push af
-
-	ldh a, [hCGB]
-	and a
-	jr z, .dmg
 
 	push hl
 	push de
@@ -183,7 +155,6 @@ DmgToCgbObjPal1::
 	pop de
 	pop hl
 
-.dmg
 	pop af
 	ret
 
@@ -240,9 +211,6 @@ endr
 	ret
 
 ClearVBank1::
-	ldh a, [hCGB]
-	and a
-	ret z
 
 	ld a, 1
 	ldh [rVBK], a
@@ -275,9 +243,6 @@ ReloadPalettes::
 	ret
 
 ReloadSpritesNoPalettes::
-	ldh a, [hCGB]
-	and a
-	ret z
 	ld hl, wBGPals2
 	ld bc, (8 palettes) + (2 palettes)
 	xor a
