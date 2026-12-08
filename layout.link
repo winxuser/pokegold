@@ -269,7 +269,6 @@ WRAM0
 	"Sprites"
 	"Tilemap"
 	"Miscellaneous"
-	"Unused Map Buffer"
 	align 8
 	"Overworld Map"
 	align 4
@@ -279,6 +278,18 @@ WRAMX 1
 	"Game Data"
 	"Party"
 	"Stack"
+WRAMX 2
+	"WRAM 2"
+WRAMX 3
+	"WRAM 3"
+WRAMX 4
+	"WRAM 4"
+WRAMX 5
+	"WRAM 5"
+WRAMX 6
+	"WRAM 6"
+WRAMX 7
+	"WRAM 7"
 VRAM $00
 	"VRAM0"
 VRAM $01

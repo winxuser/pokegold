@@ -390,14 +390,6 @@ wPuzzlePieces:: ds 6 * 6
 ENDU
 
 
-SECTION "Unused Map Buffer", WRAM0
-
-; This was a buffer for map-related pointers in the 1997 G/S prototype.
-; See wMapBuffer in pokegold-spaceworld's wram.asm.
-wUnusedMapBuffer:: ds 24
-wUnusedMapBufferEnd::
-
-
 SECTION UNION "Overworld Map", WRAM0
 
 ; overworld map blocks
@@ -2462,7 +2454,6 @@ ENDU
 
 wCmdQueue:: ds CMDQUEUE_CAPACITY * CMDQUEUE_ENTRY_SIZE
 
-	ds 40
 
 wMapObjects::
 wPlayerObject:: map_object wPlayer ; player is map object 0
@@ -2607,7 +2598,7 @@ wFastShip1FSceneID::                              db
 wFastShipB1FSceneID::                             db
 wMountMoonSquareSceneID::                         db
 
-	ds 197
+	ds 64
 
 wEventFlags:: flag_array NUM_EVENTS
 
@@ -2927,5 +2918,37 @@ wStackBottom::
 	ds $fc
 wStackTop::
 	ds 1
+
+ENDSECTION
+
+SECTION "WRAM 2", WRAMX, BANK[2]
+
+wWRAM2Start::
+wWRAM2End::
+
+SECTION "WRAM 3", WRAMX, BANK[3]
+
+wWRAM3Start::
+wWRAM3End::
+
+SECTION "WRAM 4", WRAMX, BANK[4]
+
+wWRAM4Start::
+wWRAM4End::
+
+SECTION "WRAM 5", WRAMX, BANK[5]
+
+wWRAM5Start::
+wWRAM5End::
+
+SECTION "WRAM 6", WRAMX, BANK[6]
+
+wWRAM6Start::
+wWRAM6End::
+
+SECTION "WRAM 7", WRAMX, BANK[7]
+
+wWRAM7Start::
+wWRAM7End::
 
 ENDSECTION
